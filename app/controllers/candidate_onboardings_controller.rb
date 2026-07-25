@@ -3,6 +3,11 @@ class CandidateOnboardingsController < ApplicationController
   before_action :set_profile
 
   def upload
+    if @profile.onboarding_completed?
+      redirect_to profile_candidate_onboarding_path
+      return
+    end
+
     @document = @profile.candidate_documents.build(document_type: 'cv')
   end
 
@@ -53,6 +58,7 @@ class CandidateOnboardingsController < ApplicationController
   def edit_profile
     @profile.educations.build if @profile.educations.empty?
     @profile.work_experiences.build if @profile.work_experiences.empty?
+    @candidate_skill_ids = @profile.skill_ids
   end
 
   def update

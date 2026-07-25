@@ -207,7 +207,7 @@
 
     <div>
       <label class="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-slate-700">
-        BIG Number %>
+        BIG Number
       </label>
       <%= f.text_field :big_number, placeholder: "BIG raqami",
           class: "block w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm transition focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20" %>
@@ -280,7 +280,7 @@
       <% Skill.for_function(group).each do |skill| %>
         <label class="flex items-center gap-2 text-sm text-slate-700">
           <%= check_box_tag "candidate_profile[skill_ids][]", skill.id,
-              @profile.skills.include?(skill),
+              @candidate_skill_ids.include?(skill),
               id: nil,
               class: "h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-600/40" %>
             <%= skill.name %>

@@ -27,7 +27,7 @@
     <main class="mx-auto px-5">
       <% if authenticated? %>
         <div class="w-full flex justify-end gap-3 px-6 py-4">
-          <% if Current.user.candidate? %>
+          <% if Current.user.candidate? && Current.user.candidate_profile.onboarding_completed? %>
             <%= link_to "Profile", profile_candidate_onboarding_path,
                 class: "rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 shadow-sm transition hover:bg-slate-50" %>
           <% end %>
